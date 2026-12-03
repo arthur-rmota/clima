@@ -432,7 +432,7 @@
                 UMIDADE
               </h2>
 
-              <div id="humidity" class="metric-value">65%</div>
+              <div id="humidity" class="metric-value">--%</div>
 
               <!-- Indicador gráfico -->
               <div class="humidity-indicator">
@@ -443,12 +443,12 @@
                   aria-label="Umidade relativa do ar"
                   aria-valuemin="0"
                   aria-valuemax="100"
-                  aria-valuenow="65"
+                  aria-valuenow="0"
                 >
                   <div
                     id="humidity-fill"
                     class="humidity-fill"
-                    style="width: 65%"
+                    style="width: 0%"
                   ></div>
                 </div>
 
@@ -459,7 +459,6 @@
               </div>
 
               <p class="metric-description">Umidade relativa do ar</p>
-
             </article>
 
             <!-- Vento -->
@@ -477,8 +476,7 @@
                   role="img"
                   aria-labelledby="compass-title"
                 >
-                  <title id="compass-title">Vento vindo do nordeste</title>
-
+                  <title id="compass-title">Aguardando dados do vento</title>
                   <!-- Círculo externo -->
                   <circle cx="100" cy="100" r="78" class="compass-border" />
 
@@ -503,7 +501,7 @@
                   <g
                     id="wind-arrow"
                     class="wind-arrow"
-                    transform="rotate(45 100 100)"
+                    transform="rotate(0 100 100)"
                   >
                     <line x1="100" y1="25" x2="100" y2="48" />
 
@@ -515,7 +513,7 @@
 
                 <!-- Velocidade do vento -->
                 <div class="compass-center">
-                  <span id="wind-speed" class="wind-value"> 12 </span>
+                  <span id="wind-speed" class="wind-value">--</span>
 
                   <span class="wind-unit">km/h</span>
                 </div>
@@ -523,17 +521,14 @@
 
               <!-- Direção do vento -->
               <div class="wind-info">
-                <span id="wind-direction">Nordeste</span>
-                <span id="wind-degrees">45°</span>
+                <span id="wind-direction">--</span>
+                <span id="wind-degrees">--°</span>
               </div>
 
               <p class="metric-description text-center">
                 Direção de origem do vento
               </p>
 
-              <small class="metric-demo text-center">
-                Dados ilustrativos
-              </small>
             </article>
 
             <!-- Índice UV -->
