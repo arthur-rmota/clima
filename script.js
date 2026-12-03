@@ -36,9 +36,55 @@ async function buscarClima() {
     const dados = await resposta.json();
 
     console.log(dados);
+
+    // Atualiza a interface
+    renderizarClimaAtual(dados.current);
   } catch (erro) {
     console.error("Erro ao buscar clima:", erro);
+
+    elementos.erro.textContent =
+      "Não foi possível carregar os dados meteorológicos.";
   }
 }
 
 buscarClima();
+
+// RENDERIZAÇÃO DO CLIMA ATUAL
+
+function renderizarClimaAtual(clima) {
+  elementos.temperatura.textContent = `${Math.round(clima.temperature_2m)}°`;
+
+  elementos.sensacao.textContent = `${Math.round(clima.apparent_temperature)}°`;
+
+  elementos.umidade.textContent = `${clima.relative_humidity_2m}%`;
+
+  elementos.vento.textContent = Math.round(clima.wind_speed_10m);
+  
+  elementos.umidadeBarra.style.width = `${clima.relative_humidity_2m}%`;
+
+  elementos.umidadeMedidor.setAttribute(
+    "aria-valuenow",
+    clima.relative_humidity_2m,
+  );
+}
+
+buscarClima();
+
+// ELEMENTOS DO DOM
+
+const elementos = {
+  temperatura: document.getElementById("temperature"),
+  descricao: document.getElementById("description"),
+  icone: document.getElementById("weather-icon"),
+  sensacao: document.getElementById("feels-like"),
+  umidade: document.getElementById("humidity"),
+  umidadeBarra: document.getElementById("humidity-fill"),
+  umidadeMedidor: document.getElementById("humidity-meter"),
+  vento: document.getElementById("wind-speed"),
+  ventoDirecao: document.getElementById("wind-direction"),
+  ventoGraus: document.getElementById("wind-degrees"),
+  ventoSeta: document.getElementById("wind-arrow"),
+  ventoTitulo: document.getElementById("compass-title"),
+  ultimaAtualizacao: document.getElementById("last-update"),
+  erro: document.getElementById("error-message"),
+};
