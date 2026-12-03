@@ -21,7 +21,7 @@
     />
 
     <!-- CSS personalizado -->
-    <link rel="stylesheet" href="style.css?v=6" />
+    <link rel="stylesheet" href="style.css?v=7" />
 
     <!-- JavaScript -->
     <script src="script.js" defer></script>
@@ -535,6 +535,118 @@
               <small class="metric-demo text-center">
                 Dados ilustrativos
               </small>
+            </article>
+
+            <!-- Índice UV -->
+            <article class="glass-card metric-card uv-card">
+              <h2 class="card-label">
+                <i class="bi bi-sun"></i>
+                ÍNDICE UV
+              </h2>
+
+              <div id="uv-index" class="metric-value">9</div>
+
+              <p id="uv-level" class="uv-level">Muito alto</p>
+
+              <!-- Escala de radiação UV -->
+              <div class="uv-indicator">
+                <div
+                  id="uv-meter"
+                  class="uv-track"
+                  role="meter"
+                  aria-label="Índice ultravioleta"
+                  aria-valuemin="0"
+                  aria-valuemax="11"
+                  aria-valuenow="9"
+                >
+                  <span
+                    id="uv-marker"
+                    class="uv-marker"
+                    style="left: 81.82%"
+                  ></span>
+                </div>
+
+                <div class="uv-scale">
+                  <span>0</span>
+                  <span>11+</span>
+                </div>
+              </div>
+
+              <p id="uv-description" class="metric-description">
+                Proteção solar necessária.
+              </p>
+
+              <small class="metric-demo"> Dados ilustrativos </small>
+            </article>
+
+            <!-- Nascer e pôr do sol -->
+            <article class="glass-card metric-card solar-card">
+              <h2 class="card-label">
+                <i class="bi bi-sunset"></i>
+                PÔR DO SOL
+              </h2>
+
+              <div id="sunset" class="metric-value">18:24</div>
+
+              <!-- Trajetória solar -->
+              <div class="solar-chart">
+                <svg viewBox="0 0 240 120" class="solar-svg" aria-hidden="true">
+                  <defs>
+                    <linearGradient
+                      id="solar-gradient"
+                      x1="0"
+                      y1="0"
+                      x2="0"
+                      y2="1"
+                    >
+                      <stop
+                        offset="0%"
+                        stop-color="#ffe19c"
+                        stop-opacity="0.2"
+                      />
+
+                      <stop
+                        offset="100%"
+                        stop-color="#ffe19c"
+                        stop-opacity="0"
+                      />
+                    </linearGradient>
+                  </defs>
+
+                  <!-- Área abaixo da trajetória -->
+                  <path
+                    d="M10 95 Q120 -65 230 95 Z"
+                    fill="url(#solar-gradient)"
+                  />
+
+                  <!-- Linha do horizonte -->
+                  <line x1="0" y1="95" x2="240" y2="95" class="solar-horizon" />
+
+                  <!-- Curva solar -->
+                  <path
+                    id="solar-path"
+                    d="M10 95 Q120 -65 230 95"
+                    class="solar-path"
+                  />
+
+                  <!-- Posição ilustrativa do sol -->
+                  <g id="solar-position" transform="translate(98 18.2)">
+                    <circle r="15" class="solar-glow" />
+
+                    <circle r="6" class="solar-dot" />
+                  </g>
+                </svg>
+
+                <div class="solar-times">
+                  <span id="sunrise">05:42</span>
+
+                  <span id="sunset-label">18:24</span>
+                </div>
+              </div>
+
+              <p class="metric-description">Nascer e pôr do sol</p>
+
+              <small class="metric-demo"> Dados ilustrativos </small>
             </article>
           </section>
         </div>

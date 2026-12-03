@@ -923,3 +923,173 @@ body {
     transition: none;
   }
 }
+
+/* ==============================
+   ÍNDICE UV
+================================= */
+
+.uv-card {
+  min-width: 0;
+}
+
+.uv-level {
+  font-size: 1.05rem;
+  font-weight: 500;
+  margin: 4px 0 16px;
+}
+
+.uv-indicator {
+  margin: 12px 0;
+}
+
+.uv-track {
+  position: relative;
+
+  width: 100%;
+  height: 6px;
+
+  border-radius: 20px;
+
+  background: linear-gradient(
+    90deg,
+    #43cb85 0%,
+    #e4dc4f 27%,
+    #f5a34e 45%,
+    #f06161 73%,
+    #ac6bdf 100%
+  );
+}
+
+.uv-marker {
+  position: absolute;
+
+  top: 50%;
+
+  width: 12px;
+  height: 12px;
+
+  transform: translate(-50%, -50%);
+
+  background: #ffffff;
+  border: 2px solid #294c70;
+  border-radius: 50%;
+
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.2);
+
+  transition: left 0.6s ease;
+}
+
+.uv-scale {
+  display: flex;
+  justify-content: space-between;
+
+  margin-top: 8px;
+
+  color: var(--text-secondary);
+  font-size: 0.7rem;
+}
+
+/* ==============================
+   TRAJETÓRIA SOLAR
+================================= */
+
+.solar-card {
+  min-width: 0;
+}
+
+.solar-chart {
+  margin-top: 16px;
+}
+
+.solar-svg {
+  display: block;
+
+  width: 100%;
+  height: auto;
+
+  overflow: visible;
+}
+
+.solar-horizon {
+  stroke: rgba(255, 255, 255, 0.3);
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+}
+
+.solar-path {
+  fill: none;
+
+  stroke: #ffe19c;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+.solar-glow {
+  fill: #ffe19c;
+  opacity: 0.15;
+}
+
+.solar-dot {
+  fill: #ffe19c;
+
+  filter: drop-shadow(0 0 6px rgba(255, 225, 156, 0.6));
+}
+
+.solar-times {
+  display: flex;
+  justify-content: space-between;
+
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+
+  margin-top: -8px;
+}
+
+/* ==============================
+   REORGANIZAÇÃO DOS INDICADORES
+================================= */
+
+@media (min-width: 992px) {
+  .metrics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: none;
+    grid-auto-rows: auto;
+    align-content: start;
+  }
+
+  .metrics-grid .metric-card {
+    padding: 20px;
+  }
+
+  .metrics-grid .metric-value {
+    font-size: 2.2rem;
+  }
+
+  .wind-card {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ==============================
+   RESPONSIVIDADE
+================================= */
+
+@media (max-width: 576px) {
+  .uv-level {
+    font-size: 0.9rem;
+  }
+
+  .solar-times {
+    font-size: 0.65rem;
+  }
+
+  .solar-chart {
+    margin-top: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .uv-marker {
+    transition: none;
+  }
+}
