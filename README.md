@@ -1,31 +1,127 @@
-# ClimaPalmas
+# 🌤️ ClimaPalmas
 
-Dashboard meteorológico para Palmas, TO, com HTML, CSS, Bootstrap e JavaScript Vanilla. Dados da Open-Meteo.
+Dashboard meteorológico responsivo desenvolvido para
+acompanhar as condições climáticas de Palmas, Tocantins.
 
-## Execução local
+O projeto utiliza dados da API Open-Meteo e uma interface
+inspirada no Apple Weather, combinando simplicidade,
+modernidade e usabilidade.
 
-Abra a pasta no VS Code e inicie o Live Server a partir de `index.html`. Não abra pelo protocolo `file://`, pois o projeto usa módulos ES.
+## 🚀 Demonstração
 
-## Estrutura
+[Acessar o ClimaPalmas](https://clima-5as.pages.dev/)
 
-- `index.html`: página principal.
-- `assets/css/style.css`: layout e componentes.
-- `assets/css/themes.css`: temas meteorológicos.
-- `assets/js/config.js`: coordenadas, fuso horário e endereço da API.
-- `assets/js/api.js`: parâmetros e requisição à Open-Meteo.
-- `assets/js/dom.js`: referências ao HTML.
-- `assets/js/utils.js`: funções auxiliares e códigos meteorológicos.
-- `assets/js/render.js`: renderização dos indicadores e previsões.
-- `assets/js/themes.js`: seleção e aplicação de temas.
-- `assets/js/main.js`: inicialização e coordenação da interface.
+Hospedado no Cloudflare Pages, com integração contínua
+ao GitHub e deploy automático.
 
-## Teste de temas no console
+## ✨ Funcionalidades
 
-```js
-aplicarTemaClimatico({ weather_code: 95, is_day: 1 });
-buscarClima(); // restaura o tema correspondente à previsão atual
+- Temperatura atual.
+- Condições meteorológicas.
+- Temperaturas máximas e mínimas.
+- Previsão para as próximas 24 horas.
+- Previsão para os próximos 7 dias.
+- Barras dinâmicas de amplitude térmica.
+- Sensação térmica.
+- Umidade relativa do ar.
+- Velocidade e direção do vento.
+- Bússola de vento dinâmica.
+- Índice ultravioleta (UV).
+- Horários de nascer e pôr do sol.
+- Representação gráfica da trajetória solar.
+- Temas dinâmicos conforme as condições climáticas.
+- Interface responsiva.
+- Tratamento de erros nas requisições.
+
+## 🛠️ Tecnologias utilizadas
+
+- HTML5
+- CSS3
+- Bootstrap 5
+- Bootstrap Icons
+- JavaScript Vanilla
+- ES Modules
+- Fetch API
+- Open-Meteo API
+- SVG
+- Git e GitHub
+
+## 📂 Estrutura do projeto
+
+```text
+clima-palmas/
+├── assets/
+│   ├── css/
+│   │   ├── style.css
+│   │   └── themes.css
+│   └── js/
+│       ├── api.js
+│       ├── config.js
+│       ├── dom.js
+│       ├── main.js
+│       ├── render.js
+│       ├── themes.js
+│       └── utils.js
+├── index.html
+└── README.md
 ```
 
-Para publicar no GitHub Pages, mantenha `index.html` na raiz da pasta publicada. Os caminhos dos arquivos são relativos.
+## 🎨 Design
 
-Fonte: [Open-Meteo](https://open-meteo.com/).
+A interface foi inspirada no Apple Weather, utilizando
+conceitos como:
+
+- Glassmorphism.
+- Gradientes dinâmicos.
+- Design responsivo.
+- Hierarquia visual.
+- Componentes reutilizáveis.
+- Indicadores gráficos em SVG.
+
+## ⚙️ Como executar
+
+1. Clone este repositório.
+2. Abra a pasta do projeto no Visual Studio Code.
+3. Utilize a extensão Live Server.
+4. Abra o arquivo index.html através do servidor local.
+
+Não é necessário instalar dependências com npm
+ou configurar uma chave de API.
+
+## 🌐 API meteorológica
+
+Os dados meteorológicos são fornecidos pela Open-Meteo.
+
+https://open-meteo.com/
+
+As informações apresentadas são estimativas e previsões
+meteorológicas, podendo divergir de outras fontes.
+
+## 📚 Aprendizados
+
+Durante o desenvolvimento deste projeto, foram
+praticados os seguintes conceitos:
+
+- Consumo de APIs REST.
+- Programação assíncrona com async/await.
+- Manipulação do DOM.
+- Modularização do JavaScript.
+- Manipulação de arrays e objetos.
+- Variáveis CSS.
+- Manipulação dinâmica de SVG.
+- Design responsivo.
+- Tratamento de exceções.
+- Versionamento com Git.
+- Conventional Commits.
+- Separação de responsabilidades.
+
+## 🎯 Objetivo
+
+Projeto desenvolvido para fins educacionais e composição
+de portfólio, aplicando conhecimentos de desenvolvimento
+front-end na construção de uma aplicação útil para
+o cotidiano.
+
+---
+
+Desenvolvido em Palmas, Tocantins — Brasil.
