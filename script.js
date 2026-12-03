@@ -1,4 +1,3 @@
-
 // ==============================
 // 01 - CONFIGURAÇÕES
 // ==============================
@@ -8,7 +7,6 @@ const LONGITUDE = -48.33;
 const TIMEZONE = "America/Araguaina";
 
 const API_URL = "https://api.open-meteo.com/v1/forecast";
-
 
 // ==============================
 // 02 - PARÂMETROS DA API
@@ -28,10 +26,18 @@ const parametros = new URLSearchParams({
     "wind_direction_10m",
     "is_day",
   ].join(","),
+
+  hourly: [
+    "temperature_2m",
+    "weather_code",
+    "precipitation_probability",
+    "is_day",
+  ].join(","),
+
+  forecast_days: 7,
 });
 
 const url = `${API_URL}?${parametros}`;
-
 
 // ==============================
 // 03 - ELEMENTOS DO DOM
@@ -52,8 +58,9 @@ const elementos = {
   ventoTitulo: document.getElementById("compass-title"),
   ultimaAtualizacao: document.getElementById("last-update"),
   erro: document.getElementById("error-message"),
+  previsaoHoraria: document.getElementById("hourly-list"),
+  resumoHorario: document.getElementById("hourly-summary"),
 };
-
 
 // ==============================
 // 04 - CONDIÇÕES METEOROLÓGICAS
@@ -159,7 +166,6 @@ const condicoesClimaticas = {
   },
 };
 
-
 // ==============================
 // 05 - FUNÇÕES AUXILIARES
 // ==============================
@@ -173,16 +179,13 @@ function obterCondicaoClimatica(codigo, isDay = 1) {
   };
 
   const icone =
-    isDay === 0 && condicao.iconeNoite
-      ? condicao.iconeNoite
-      : condicao.icone;
+    isDay === 0 && condicao.iconeNoite ? condicao.iconeNoite : condicao.icone;
 
   return {
     descricao: condicao.descricao,
     icone: icone,
   };
 }
-
 
 // Converte graus em direção do vento
 
@@ -203,59 +206,86 @@ function obterDirecaoVento(graus) {
   return direcoes[indice];
 }
 
+function obterProximoHorario(horarios, horarioAtual) {
+  return horarios.findIndex((horario) => horario > horarioAtual);
+}
+
+function criarCardHorario(horario, temperatura, codigo, precipitacao, isDay) {
+  const condicao = obterCondicaoClimatica(codigo, isDay);
+
+  let classeClima = "";
+
+  if (codigo >= 51) {
+    classeClima = "rainy";
+  } else if (codigo === 3 || codigo === 45 || codigo === 48) {
+    classeClima = "cloudy";
+  } else if (isDay === 0) {
+    classeClima = "night";
+  }
+
+  const chanceChuva = precipitacao > 0 ? `${precipitacao}%` : "";
+
+  return `
+    <div class="hourly-item d-flex flex-column
+                align-items-center flex-shrink-0">
+
+      <span class="hourly-time">
+        ${horario}
+      </span>
+
+      <i class="bi ${condicao.icone}
+         hourly-icon ${classeClima}"
+         aria-hidden="true"></i>
+
+      <span class="hourly-rain">
+        ${chanceChuva}
+      </span>
+
+      <span class="hourly-temp">
+        ${Math.round(temperatura)}°
+      </span>
+
+    </div>
+  `;
+}
 
 // ==============================
 // 06 - RENDERIZAÇÃO DO CLIMA ATUAL
 // ==============================
 
 function renderizarClimaAtual(clima) {
-
   // Temperatura
 
-  elementos.temperatura.textContent =
-    `${Math.round(clima.temperature_2m)}°`;
-
+  elementos.temperatura.textContent = `${Math.round(clima.temperature_2m)}°`;
 
   // Sensação térmica
 
-  elementos.sensacao.textContent =
-    `${Math.round(clima.apparent_temperature)}°`;
-
+  elementos.sensacao.textContent = `${Math.round(clima.apparent_temperature)}°`;
 
   // Umidade
 
-  elementos.umidade.textContent =
-    `${clima.relative_humidity_2m}%`;
+  elementos.umidade.textContent = `${clima.relative_humidity_2m}%`;
 
-  elementos.umidadeBarra.style.width =
-    `${clima.relative_humidity_2m}%`;
+  elementos.umidadeBarra.style.width = `${clima.relative_humidity_2m}%`;
 
   elementos.umidadeMedidor.setAttribute(
     "aria-valuenow",
-    clima.relative_humidity_2m
+    clima.relative_humidity_2m,
   );
-
 
   // Condição meteorológica
 
-  const condicao = obterCondicaoClimatica(
-    clima.weather_code,
-    clima.is_day
-  );
+  const condicao = obterCondicaoClimatica(clima.weather_code, clima.is_day);
 
-  elementos.descricao.textContent =
-    condicao.descricao;
+  elementos.descricao.textContent = condicao.descricao;
 
   const icone = elementos.icone.querySelector("i");
 
   icone.className = `bi ${condicao.icone}`;
 
-
   // Velocidade do vento
 
-  elementos.vento.textContent =
-    Math.round(clima.wind_speed_10m);
-
+  elementos.vento.textContent = Math.round(clima.wind_speed_10m);
 
   // Direção do vento
 
@@ -267,23 +297,61 @@ function renderizarClimaAtual(clima) {
 
   elementos.ventoGraus.textContent = `${graus}°`;
 
-  elementos.ventoSeta.setAttribute(
-    "transform",
-    `rotate(${graus} 100 100)`
-  );
+  elementos.ventoSeta.setAttribute("transform", `rotate(${graus} 100 100)`);
 
-  elementos.ventoTitulo.textContent =
-    `Vento vindo de ${direcao}`;
-
+  elementos.ventoTitulo.textContent = `Vento vindo de ${direcao}`;
 
   // Horário dos dados
 
   const horario = clima.time.split("T")[1];
 
-  elementos.ultimaAtualizacao.textContent =
-    `Dados das ${horario} · Horário local`;
+  elementos.ultimaAtualizacao.textContent = `Dados das ${horario} · Horário local`;
 }
 
+// ==============================
+// RENDERIZAÇÃO DA PREVISÃO HORÁRIA
+// ==============================
+
+function renderizarPrevisaoHoraria(hourly, current) {
+  const indiceInicial = obterProximoHorario(hourly.time, current.time);
+
+  // Card com os dados atuais
+
+  let html = criarCardHorario(
+    "Agora",
+    current.temperature_2m,
+    current.weather_code,
+    0,
+    current.is_day,
+  );
+
+  // Próximas 24 horas
+
+  if (indiceInicial !== -1) {
+    const limite = Math.min(indiceInicial + 24, hourly.time.length);
+
+    for (let i = indiceInicial; i < limite; i++) {
+      const horario = hourly.time[i].split("T")[1].slice(0, 2) + "h";
+
+      html += criarCardHorario(
+        horario,
+        hourly.temperature_2m[i],
+        hourly.weather_code[i],
+        hourly.precipitation_probability[i],
+        hourly.is_day[i],
+      );
+    }
+  }
+
+  // Atualiza o HTML
+
+  elementos.previsaoHoraria.innerHTML = html;
+
+  elementos.resumoHorario.textContent =
+    indiceInicial === -1
+      ? "Previsão horária indisponível."
+      : "Agora e previsão para as próximas 24 horas.";
+}
 
 // ==============================
 // 07 - REQUISIÇÃO À API
@@ -291,7 +359,6 @@ function renderizarClimaAtual(clima) {
 
 async function buscarClima() {
   try {
-
     const resposta = await fetch(url);
 
     if (!resposta.ok) {
@@ -302,21 +369,20 @@ async function buscarClima() {
 
     console.log(dados);
 
-    // Atualiza a interface
-
+    // Clima atual
     renderizarClimaAtual(dados.current);
 
+    // Previsão por hora
+    renderizarPrevisaoHoraria(dados.hourly, dados.current);
+
     elementos.erro.textContent = "";
-
   } catch (erro) {
-
     console.error("Erro ao buscar clima:", erro);
 
     elementos.erro.textContent =
       "Não foi possível carregar os dados meteorológicos.";
   }
 }
-
 
 // ==============================
 // 08 - INICIALIZAÇÃO
