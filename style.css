@@ -197,55 +197,129 @@ body {
    PREVISÃO SEMANAL
 ================================= */
 
+.forecast-card {
+  width: 100%;
+  min-width: 0;
+}
+
 .forecast-placeholder {
   color: var(--text-secondary);
-  font-size: 0.9rem;
+  font-size: 0.8rem;
   margin-bottom: 0;
 }
+
+/* Estrutura de cada dia */
 
 .forecast-row {
   display: grid;
 
-  grid-template-columns: 50px 32px 36px minmax(0, 1fr) 36px;
+  grid-template-columns: 50px 44px 36px minmax(0, 1fr) 36px;
 
   align-items: center;
   gap: 14px;
 
-  padding: 16px 0;
+  min-height: 62px;
+  padding: 12px 0;
 
   border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .forecast-day {
-  font-weight: 600;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+/* Condições meteorológicas */
+
+.forecast-condition {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
 }
 
 .forecast-icon {
-  font-size: 1.4rem;
-  text-align: center;
+  font-size: 1.7rem;
+  line-height: 1.2;
+}
+
+.forecast-icon.sunny {
+  color: #ffe19c;
+}
+
+.forecast-icon.rainy {
+  color: #a5d8ff;
+}
+
+.forecast-icon.cloudy {
+  color: #dce6ef;
+}
+
+.forecast-rain {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #7dd3fc;
+  margin-top: 3px;
+}
+
+/* Temperaturas */
+
+.forecast-min,
+.forecast-max {
+  font-size: 1.05rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
 }
 
 .forecast-min {
   color: var(--text-secondary);
+  text-align: right;
 }
 
 .forecast-max {
   text-align: right;
 }
 
+/* Barra de amplitude térmica */
+
 .range-track {
   position: relative;
+
   height: 6px;
+  width: 100%;
+
   border-radius: 20px;
-  background: rgba(0, 0, 0, 0.2);
+  background: rgba(0, 0, 0, 0.25);
 }
 
 .range-fill {
   position: absolute;
+
+  top: 0;
   height: 100%;
+
   border-radius: inherit;
 
   background: linear-gradient(90deg, #63c9f0, #e4de8b, #ffb768);
+}
+
+/* Temperatura atual */
+
+.current-temp-dot {
+  position: absolute;
+
+  top: 50%;
+  transform: translate(-50%, -50%);
+
+  width: 10px;
+  height: 10px;
+
+  border-radius: 50%;
+  background: #ffffff;
+
+  border: 2px solid #294c70;
+
+  z-index: 1;
 }
 
 /* ==============================
@@ -395,6 +469,30 @@ body {
 
   .description {
     font-size: 0.95rem;
+  }
+
+  .forecast-row {
+    grid-template-columns: 42px 32px 28px minmax(0, 1fr) 28px;
+
+    gap: 8px;
+    min-height: 56px;
+  }
+
+  .forecast-day {
+    font-size: 0.9rem;
+  }
+
+  .forecast-icon {
+    font-size: 1.4rem;
+  }
+
+  .forecast-min,
+  .forecast-max {
+    font-size: 0.9rem;
+  }
+
+  .forecast-rain {
+    font-size: 0.65rem;
   }
 }
 
