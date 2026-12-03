@@ -308,3 +308,92 @@ body {
     transform: none;
   }
 }
+
+/* ==============================
+   REFINAMENTO DA INTERFACE
+================================= */
+
+.app-container,
+.app-header,
+.app-footer {
+  max-width: 1100px;
+}
+
+.current-weather {
+  padding: 20px 0 30px;
+}
+
+.current-weather h1 {
+  font-weight: 400;
+  margin-bottom: 8px;
+}
+
+.weather-icon {
+  font-size: 3.8rem;
+  line-height: 1;
+  margin: 12px 0;
+}
+
+.temperature {
+  font-size: clamp(4.5rem, 10vw, 6.5rem);
+  font-weight: 200;
+  line-height: 1;
+  letter-spacing: -5px;
+}
+
+.description {
+  font-weight: 400;
+  margin-top: 12px;
+}
+
+.last-update:empty,
+#error-message:empty {
+  display: none;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.07);
+
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  border: 1px solid rgba(255, 255, 255, 0.12);
+
+  box-shadow:
+    0 4px 24px rgba(0, 0, 0, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.metric-card {
+  min-height: 130px;
+}
+
+.card-label {
+  margin-bottom: 12px;
+}
+
+.metric-value {
+  font-weight: 300;
+}
+
+@media (max-width: 576px) {
+  .current-weather {
+    padding: 15px 0 25px;
+  }
+
+  .weather-icon {
+    font-size: 3.5rem;
+  }
+
+  .metric-card {
+    min-height: 120px;
+  }
+
+  .metric-description {
+    font-size: 0.75rem;
+  }
+
+  .description {
+    font-size: 0.95rem;
+  }
+}
