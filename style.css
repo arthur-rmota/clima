@@ -722,3 +722,204 @@ body {
     font-size: 1.8rem;
   }
 }
+
+/* ==============================
+   INDICADORES AVANÇADOS
+================================= */
+
+.metric-demo {
+  display: block;
+  margin-top: 8px;
+  font-size: 0.65rem;
+  color: var(--text-secondary);
+}
+
+/* ==============================
+   INDICADOR DE UMIDADE
+================================= */
+
+.humidity-indicator {
+  margin-top: 20px;
+}
+
+.humidity-track {
+  position: relative;
+
+  width: 100%;
+  height: 32px;
+
+  background: rgba(255, 255, 255, 0.12);
+
+  overflow: hidden;
+
+  -webkit-mask-image: repeating-linear-gradient(
+    to right,
+    #000 0,
+    #000 3px,
+    transparent 3px,
+    transparent 6px
+  );
+
+  mask-image: repeating-linear-gradient(
+    to right,
+    #000 0,
+    #000 3px,
+    transparent 3px,
+    transparent 6px
+  );
+}
+
+.humidity-fill {
+  height: 100%;
+
+  background: linear-gradient(90deg, #4299e1, #7dd3fc, #a5e5ff);
+
+  transition: width 0.8s ease;
+}
+
+.humidity-scale {
+  display: flex;
+  justify-content: space-between;
+
+  margin-top: 8px;
+
+  font-size: 0.65rem;
+  color: var(--text-secondary);
+}
+
+/* ==============================
+   BÚSSOLA DE VENTO
+================================= */
+
+.wind-compass {
+  position: relative;
+
+  width: 100%;
+  max-width: 180px;
+
+  aspect-ratio: 1 / 1;
+
+  margin: 10px auto;
+}
+
+.compass-svg {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  overflow: visible;
+}
+
+.compass-border {
+  fill: none;
+
+  stroke: rgba(255, 255, 255, 0.12);
+  stroke-width: 1;
+}
+
+.compass-ticks {
+  fill: none;
+
+  stroke: rgba(255, 255, 255, 0.35);
+  stroke-width: 5;
+
+  stroke-dasharray: 1 5;
+}
+
+.compass-labels {
+  fill: var(--text-secondary);
+
+  font-size: 11px;
+  font-weight: 500;
+
+  text-anchor: middle;
+}
+
+.wind-arrow {
+  fill: #ffffff;
+}
+
+.wind-arrow line {
+  stroke: #ffffff;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.compass-center {
+  position: absolute;
+
+  top: 50%;
+  left: 50%;
+
+  transform: translate(-50%, -50%);
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+}
+
+.wind-value {
+  font-size: 2.8rem;
+  font-weight: 300;
+  line-height: 1;
+
+  letter-spacing: -2px;
+}
+
+.wind-unit {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+
+  margin-top: 6px;
+}
+
+.wind-info {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+#wind-degrees {
+  color: var(--text-secondary);
+}
+
+#wind-degrees::before {
+  content: "·";
+  margin-right: 8px;
+}
+
+/* ==============================
+   RESPONSIVIDADE
+================================= */
+
+@media (max-width: 576px) {
+  .humidity-track {
+    height: 24px;
+  }
+
+  .humidity-indicator {
+    margin-top: 14px;
+  }
+
+  .wind-compass {
+    max-width: 160px;
+  }
+
+  .wind-value {
+    font-size: 2.4rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .humidity-fill {
+    transition: none;
+  }
+}

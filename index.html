@@ -21,7 +21,7 @@
     />
 
     <!-- CSS personalizado -->
-    <link rel="stylesheet" href="style.css?v=4" />
+    <link rel="stylesheet" href="style.css?v=6" />
 
     <!-- JavaScript -->
     <script src="script.js" defer></script>
@@ -426,29 +426,115 @@
             </article>
 
             <!-- Umidade -->
-
-            <article class="glass-card metric-card">
+            <article class="glass-card metric-card humidity-card">
               <h2 class="card-label">
                 <i class="bi bi-droplet"></i>
                 UMIDADE
               </h2>
 
-              <div id="humidity" class="metric-value">--%</div>
+              <div id="humidity" class="metric-value">65%</div>
+
+              <!-- Indicador gráfico -->
+              <div class="humidity-indicator">
+                <div
+                  id="humidity-meter"
+                  class="humidity-track"
+                  role="meter"
+                  aria-label="Umidade relativa do ar"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                  aria-valuenow="65"
+                >
+                  <div
+                    id="humidity-fill"
+                    class="humidity-fill"
+                    style="width: 65%"
+                  ></div>
+                </div>
+
+                <div class="humidity-scale">
+                  <span>0%</span>
+                  <span>100%</span>
+                </div>
+              </div>
 
               <p class="metric-description">Umidade relativa do ar</p>
+
+              <small class="metric-demo"> Dados ilustrativos </small>
             </article>
 
             <!-- Vento -->
-
-            <article class="glass-card metric-card metric-wide">
+            <article class="glass-card metric-card metric-wide wind-card">
               <h2 class="card-label">
                 <i class="bi bi-wind"></i>
                 VENTO
               </h2>
 
-              <div id="wind-speed" class="metric-value">-- km/h</div>
+              <!-- Bússola de vento -->
+              <div class="wind-compass">
+                <svg
+                  viewBox="0 0 200 200"
+                  class="compass-svg"
+                  role="img"
+                  aria-labelledby="compass-title"
+                >
+                  <title id="compass-title">Vento vindo do nordeste</title>
 
-              <p class="metric-description">Velocidade do vento</p>
+                  <!-- Círculo externo -->
+                  <circle cx="100" cy="100" r="78" class="compass-border" />
+
+                  <!-- Marcações da bússola -->
+                  <circle
+                    cx="100"
+                    cy="100"
+                    r="72"
+                    pathLength="360"
+                    class="compass-ticks"
+                  />
+
+                  <!-- Pontos cardeais -->
+                  <g class="compass-labels">
+                    <text x="100" y="14">N</text>
+                    <text x="190" y="104">L</text>
+                    <text x="100" y="195">S</text>
+                    <text x="10" y="104">O</text>
+                  </g>
+
+                  <!-- Agulha da bússola -->
+                  <g
+                    id="wind-arrow"
+                    class="wind-arrow"
+                    transform="rotate(45 100 100)"
+                  >
+                    <line x1="100" y1="25" x2="100" y2="48" />
+
+                    <polygon points="100,19 93,34 100,30 107,34" />
+
+                    <line x1="100" y1="152" x2="100" y2="175" />
+                  </g>
+                </svg>
+
+                <!-- Velocidade do vento -->
+                <div class="compass-center">
+                  <span id="wind-speed" class="wind-value"> 12 </span>
+
+                  <span class="wind-unit">km/h</span>
+                </div>
+              </div>
+
+              <!-- Direção do vento -->
+              <div class="wind-info">
+                <span id="wind-direction">Nordeste</span>
+                <span id="wind-degrees">45°</span>
+              </div>
+
+              <p class="metric-description text-center">
+                Direção de origem do vento
+              </p>
+
+              <small class="metric-demo text-center">
+                Dados ilustrativos
+              </small>
             </article>
           </section>
         </div>
