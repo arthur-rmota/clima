@@ -397,3 +397,147 @@ body {
     font-size: 0.95rem;
   }
 }
+
+/* ==============================
+   PREVISÃO POR HORA
+================================= */
+
+/* ==============================
+   PREVISÃO POR HORA
+================================= */
+
+.hourly-card {
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.hourly-summary {
+  font-size: 0.95rem;
+  font-weight: 400;
+  line-height: 1.6;
+
+  padding-bottom: 16px;
+  margin-bottom: 16px;
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* Container horizontal */
+
+.hourly-list {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+
+  width: 100%;
+  min-width: 0;
+  gap: 12px;
+
+  overflow-x: auto;
+  overflow-y: hidden;
+
+  scroll-snap-type: x proximity;
+
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+
+  padding: 4px 0 12px;
+}
+
+.hourly-list:focus-visible {
+  outline: 2px solid #8acbff;
+  outline-offset: -2px;
+  border-radius: 8px;
+}
+
+/* Cada horário */
+
+.hourly-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+
+  flex: 1 0 64px;
+  min-width: 64px;
+
+  gap: 10px;
+
+  scroll-snap-align: start;
+}
+
+.hourly-time {
+  font-size: 0.85rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.hourly-icon {
+  font-size: 1.9rem;
+  line-height: 1.4;
+  color: #ffe19c;
+
+  filter: drop-shadow(0 0 8px rgba(255, 225, 156, 0.15));
+}
+
+.hourly-rain {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #7dd3fc;
+  min-height: 18px;
+}
+
+.hourly-temp {
+  font-size: 1.4rem;
+  font-weight: 500;
+  letter-spacing: -0.5px;
+}
+
+/* Cores meteorológicas */
+
+.hourly-icon.rainy {
+  color: #a5d8ff;
+}
+
+.hourly-icon.cloudy {
+  color: #dce6ef;
+}
+
+.hourly-icon.night {
+  color: #e1e8ff;
+}
+
+/* ==============================
+   RESPONSIVIDADE MOBILE
+================================= */
+
+@media (max-width: 576px) {
+  .hourly-summary {
+    font-size: 0.85rem;
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+  }
+
+  .hourly-list {
+    gap: 8px;
+  }
+
+  .hourly-item {
+    flex: 0 0 58px;
+    min-width: 58px;
+    gap: 8px;
+  }
+
+  .hourly-time {
+    font-size: 0.8rem;
+  }
+
+  .hourly-icon {
+    font-size: 1.65rem;
+  }
+
+  .hourly-temp {
+    font-size: 1.25rem;
+  }
+}

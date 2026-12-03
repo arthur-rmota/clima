@@ -1,186 +1,252 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <meta name="theme-color" content="#102b4d">
+    <meta name="theme-color" content="#102b4d" />
 
     <title>ClimaPalmas — Seu clima, todos os dias.</title>
 
     <!-- Bootstrap -->
-    <link rel="stylesheet"
-          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css">
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+    />
 
     <!-- Bootstrap Icons -->
-    <link rel="stylesheet"
-          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css"
+    />
 
     <!-- CSS personalizado -->
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=3" />
 
     <script src="script.js" defer></script>
-</head>
+  </head>
 
-<body>
-
+  <body>
     <!-- Cabeçalho -->
     <header class="container app-header py-4">
-
-        <div class="d-flex align-items-center justify-content-between">
-
-            <div class="brand">
-                <i class="bi bi-cloud-sun"></i>
-                clima<span>.</span>
-            </div>
-
-            <div class="location">
-                <i class="bi bi-geo-alt"></i>
-                Palmas, TO
-            </div>
-
+      <div class="d-flex align-items-center justify-content-between">
+        <div class="brand">
+          <i class="bi bi-cloud-sun"></i>
+          clima<span>.</span>
         </div>
 
+        <div class="location">
+          <i class="bi bi-geo-alt"></i>
+          Palmas, TO
+        </div>
+      </div>
     </header>
 
     <main class="container app-container">
+      <!-- Temperatura principal -->
+      <section class="current-weather text-center">
+        <p class="location-label">MINHA LOCALIZAÇÃO</p>
 
-        <!-- Temperatura principal -->
-        <section class="current-weather text-center">
+        <h1>Palmas</h1>
 
-            <p class="location-label">
-                MINHA LOCALIZAÇÃO
-            </p>
+        <div id="weather-icon" class="weather-icon">
+          <i class="bi bi-cloud-sun-fill" aria-hidden="true"></i>
+        </div>
 
-            <h1>Palmas</h1>
+        <div id="temperature" class="temperature">--°</div>
 
-            <div id="weather-icon" class="weather-icon">
-                <i class="bi bi-cloud-sun-fill" aria-hidden="true"></i>
-            </div>
+        <p id="description" class="description">
+          Aguardando dados meteorológicos
+        </p>
 
-            <div id="temperature" class="temperature">
-                --°
-            </div>
+        <div class="temperature-range">
+          Máx. <span id="temp-max">--°</span> &nbsp;·&nbsp; Mín.
+          <span id="temp-min">--°</span>
+        </div>
 
-            <p id="description" class="description">
-                Aguardando dados meteorológicos
-            </p>
+        <p id="last-update" class="last-update"></p>
 
-            <div class="temperature-range">
-                Máx. <span id="temp-max">--°</span>
-                &nbsp;·&nbsp;
-                Mín. <span id="temp-min">--°</span>
-            </div>
+        <p id="error-message" role="alert"></p>
+      </section>
 
-            <p id="last-update" class="last-update"></p>
+      <!-- Previsão por hora -->
+      <section class="glass-card hourly-card mb-3">
+        <h2 class="card-label">
+          <i class="bi bi-clock"></i>
+          PREVISÃO POR HORA
+        </h2>
 
-            <p id="error-message" role="alert"></p>
+        <p id="hourly-summary" class="hourly-summary">
+          Dados de demonstração — previsão ilustrativa.
+        </p>
 
-        </section>
+        <div
+          id="hourly-list"
+          class="hourly-list d-flex flex-nowrap"
+          tabindex="0"
+          role="region"
+          aria-label="Previsão por hora"
+        >
+          <div class="hourly-item d-flex flex-column align-items-center flex-shrink-0">
+            <span class="hourly-time">Agora</span>
+            <i class="bi bi-cloud-sun-fill hourly-icon"></i>
+            <span class="hourly-rain"></span>
+            <span class="hourly-temp">32°</span>
+          </div>
 
-        <!-- Indicadores meteorológicos -->
-        <section class="row g-3 mb-4"
-                 aria-label="Informações meteorológicas">
+          <div class="hourly-item d-flex flex-column align-items-center flex-shrink-0">
+            <span class="hourly-time">10h</span>
+            <i class="bi bi-sun-fill hourly-icon"></i>
+            <span class="hourly-rain"></span>
+            <span class="hourly-temp">33°</span>
+          </div>
 
-            <!-- Sensação térmica -->
-            <div class="col-6 col-md-4">
-                <article class="glass-card metric-card">
+          <div class="hourly-item d-flex flex-column align-items-center flex-shrink-0">
+            <span class="hourly-time">11h</span>
+            <i class="bi bi-sun-fill hourly-icon"></i>
+            <span class="hourly-rain"></span>
+            <span class="hourly-temp">34°</span>
+          </div>
 
-                    <h2 class="card-label">
-                        <i class="bi bi-thermometer-half"></i>
-                        SENSAÇÃO TÉRMICA
-                    </h2>
+          <div class="hourly-item d-flex flex-column align-items-center flex-shrink-0">
+            <span class="hourly-time">12h</span>
+            <i class="bi bi-sun-fill hourly-icon"></i>
+            <span class="hourly-rain"></span>
+            <span class="hourly-temp">35°</span>
+          </div>
 
-                    <div id="feels-like" class="metric-value">
-                        --°
-                    </div>
+          <div class="hourly-item d-flex flex-column align-items-center flex-shrink-0">
+            <span class="hourly-time">13h</span>
+            <i class="bi bi-cloud-sun-fill hourly-icon"></i>
+            <span class="hourly-rain"></span>
+            <span class="hourly-temp">34°</span>
+          </div>
 
-                    <p class="metric-description">
-                        Temperatura percebida
-                    </p>
+          <div class="hourly-item d-flex flex-column align-items-center flex-shrink-0">
+            <span class="hourly-time">14h</span>
+            <i class="bi bi-cloud-rain-fill hourly-icon rainy"></i>
+            <span class="hourly-rain">60%</span>
+            <span class="hourly-temp">31°</span>
+          </div>
 
-                </article>
-            </div>
+          <div class="hourly-item d-flex flex-column align-items-center flex-shrink-0">
+            <span class="hourly-time">15h</span>
+            <i class="bi bi-cloud-lightning-rain-fill hourly-icon rainy"></i>
+            <span class="hourly-rain">80%</span>
+            <span class="hourly-temp">30°</span>
+          </div>
 
-            <!-- Umidade -->
-            <div class="col-6 col-md-4">
-                <article class="glass-card metric-card">
+          <div class="hourly-item d-flex flex-column align-items-center flex-shrink-0">
+            <span class="hourly-time">16h</span>
+            <i class="bi bi-cloud-sun-fill hourly-icon"></i>
+            <span class="hourly-rain">20%</span>
+            <span class="hourly-temp">29°</span>
+          </div>
 
-                    <h2 class="card-label">
-                        <i class="bi bi-droplet"></i>
-                        UMIDADE
-                    </h2>
+          <div class="hourly-item d-flex flex-column align-items-center flex-shrink-0">
+            <span class="hourly-time">17h</span>
+            <i class="bi bi-cloud-fill hourly-icon cloudy"></i>
+            <span class="hourly-rain"></span>
+            <span class="hourly-temp">28°</span>
+          </div>
 
-                    <div id="humidity" class="metric-value">
-                        --%
-                    </div>
+          <div class="hourly-item d-flex flex-column align-items-center flex-shrink-0">
+            <span class="hourly-time">18h</span>
+            <i class="bi bi-sunset-fill hourly-icon"></i>
+            <span class="hourly-rain"></span>
+            <span class="hourly-temp">27°</span>
+          </div>
 
-                    <p class="metric-description">
-                        Umidade relativa do ar
-                    </p>
+          <div class="hourly-item d-flex flex-column align-items-center flex-shrink-0">
+            <span class="hourly-time">19h</span>
+            <i class="bi bi-moon-stars-fill hourly-icon night"></i>
+            <span class="hourly-rain"></span>
+            <span class="hourly-temp">26°</span>
+          </div>
 
-                </article>
-            </div>
+          <div class="hourly-item d-flex flex-column align-items-center flex-shrink-0">
+            <span class="hourly-time">20h</span>
+            <i class="bi bi-moon-stars-fill hourly-icon night"></i>
+            <span class="hourly-rain"></span>
+            <span class="hourly-temp">25°</span>
+          </div>
+        </div>
+      </section>
 
-            <!-- Vento -->
-            <div class="col-12 col-md-4">
-                <article class="glass-card metric-card">
-
-                    <h2 class="card-label">
-                        <i class="bi bi-wind"></i>
-                        VENTO
-                    </h2>
-
-                    <div id="wind-speed" class="metric-value">
-                        -- km/h
-                    </div>
-
-                    <p class="metric-description">
-                        Velocidade do vento
-                    </p>
-
-                </article>
-            </div>
-
-        </section>
-
-        <!-- Previsão semanal -->
-        <section class="glass-card forecast-card">
-
+      <!-- Indicadores meteorológicos -->
+      <section class="row g-3 mb-4" aria-label="Informações meteorológicas">
+        <!-- Sensação térmica -->
+        <div class="col-6 col-md-4">
+          <article class="glass-card metric-card">
             <h2 class="card-label">
-                <i class="bi bi-calendar3"></i>
-                PREVISÃO DE 7 DIAS
+              <i class="bi bi-thermometer-half"></i>
+              SENSAÇÃO TÉRMICA
             </h2>
 
-            <div id="forecast-list">
+            <div id="feels-like" class="metric-value">--°</div>
 
-                <p class="forecast-placeholder">
-                    Aguardando previsão meteorológica...
-                </p>
+            <p class="metric-description">Temperatura percebida</p>
+          </article>
+        </div>
 
-            </div>
+        <!-- Umidade -->
+        <div class="col-6 col-md-4">
+          <article class="glass-card metric-card">
+            <h2 class="card-label">
+              <i class="bi bi-droplet"></i>
+              UMIDADE
+            </h2>
 
-        </section>
+            <div id="humidity" class="metric-value">--%</div>
 
+            <p class="metric-description">Umidade relativa do ar</p>
+          </article>
+        </div>
+
+        <!-- Vento -->
+        <div class="col-12 col-md-4">
+          <article class="glass-card metric-card">
+            <h2 class="card-label">
+              <i class="bi bi-wind"></i>
+              VENTO
+            </h2>
+
+            <div id="wind-speed" class="metric-value">-- km/h</div>
+
+            <p class="metric-description">Velocidade do vento</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Previsão semanal -->
+      <section class="glass-card forecast-card">
+        <h2 class="card-label">
+          <i class="bi bi-calendar3"></i>
+          PREVISÃO DE 7 DIAS
+        </h2>
+
+        <div id="forecast-list">
+          <p class="forecast-placeholder">
+            Aguardando previsão meteorológica...
+          </p>
+        </div>
+      </section>
     </main>
 
     <!-- Rodapé -->
     <footer class="container app-footer text-center">
+      <p>ClimaPalmas &copy; 2026</p>
 
-        <p>ClimaPalmas &copy; 2026</p>
-
-        <p>
-            Dados meteorológicos fornecidos por
-            <a href="https://open-meteo.com/"
-               target="_blank"
-               rel="noopener noreferrer">
-                Open-Meteo
-            </a>
-        </p>
-
+      <p>
+        Dados meteorológicos fornecidos por
+        <a
+          href="https://open-meteo.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Open-Meteo
+        </a>
+      </p>
     </footer>
-
-</body>
+  </body>
 </html>
