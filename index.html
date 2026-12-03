@@ -21,13 +21,17 @@
     />
 
     <!-- CSS personalizado -->
-    <link rel="stylesheet" href="style.css?v=3" />
+    <link rel="stylesheet" href="style.css?v=4" />
 
+    <!-- JavaScript -->
     <script src="script.js" defer></script>
   </head>
 
   <body>
-    <!-- Cabeçalho -->
+    <!-- ==============================
+         CABEÇALHO
+    ================================= -->
+
     <header class="container app-header py-4">
       <div class="d-flex align-items-center justify-content-between">
         <div class="brand">
@@ -42,8 +46,13 @@
       </div>
     </header>
 
+    <!-- ==============================
+         CONTEÚDO PRINCIPAL
+    ================================= -->
+
     <main class="container app-container">
-      <!-- Temperatura principal -->
+      <!-- Clima atual -->
+
       <section class="current-weather text-center">
         <p class="location-label">MINHA LOCALIZAÇÃO</p>
 
@@ -69,7 +78,10 @@
         <p id="error-message" role="alert"></p>
       </section>
 
-      <!-- Previsão por hora -->
+      <!-- ==============================
+           PREVISÃO POR HORA
+      ================================= -->
+
       <section class="glass-card hourly-card mb-3">
         <h2 class="card-label">
           <i class="bi bi-clock"></i>
@@ -87,6 +99,8 @@
           role="region"
           aria-label="Previsão por hora"
         >
+          <!-- Agora -->
+
           <div
             class="hourly-item d-flex flex-column align-items-center flex-shrink-0"
           >
@@ -95,6 +109,8 @@
             <span class="hourly-rain"></span>
             <span class="hourly-temp">32°</span>
           </div>
+
+          <!-- 10h -->
 
           <div
             class="hourly-item d-flex flex-column align-items-center flex-shrink-0"
@@ -105,6 +121,8 @@
             <span class="hourly-temp">33°</span>
           </div>
 
+          <!-- 11h -->
+
           <div
             class="hourly-item d-flex flex-column align-items-center flex-shrink-0"
           >
@@ -113,6 +131,8 @@
             <span class="hourly-rain"></span>
             <span class="hourly-temp">34°</span>
           </div>
+
+          <!-- 12h -->
 
           <div
             class="hourly-item d-flex flex-column align-items-center flex-shrink-0"
@@ -123,6 +143,8 @@
             <span class="hourly-temp">35°</span>
           </div>
 
+          <!-- 13h -->
+
           <div
             class="hourly-item d-flex flex-column align-items-center flex-shrink-0"
           >
@@ -131,6 +153,8 @@
             <span class="hourly-rain"></span>
             <span class="hourly-temp">34°</span>
           </div>
+
+          <!-- 14h -->
 
           <div
             class="hourly-item d-flex flex-column align-items-center flex-shrink-0"
@@ -141,6 +165,8 @@
             <span class="hourly-temp">31°</span>
           </div>
 
+          <!-- 15h -->
+
           <div
             class="hourly-item d-flex flex-column align-items-center flex-shrink-0"
           >
@@ -149,6 +175,8 @@
             <span class="hourly-rain">80%</span>
             <span class="hourly-temp">30°</span>
           </div>
+
+          <!-- 16h -->
 
           <div
             class="hourly-item d-flex flex-column align-items-center flex-shrink-0"
@@ -159,6 +187,8 @@
             <span class="hourly-temp">29°</span>
           </div>
 
+          <!-- 17h -->
+
           <div
             class="hourly-item d-flex flex-column align-items-center flex-shrink-0"
           >
@@ -167,6 +197,8 @@
             <span class="hourly-rain"></span>
             <span class="hourly-temp">28°</span>
           </div>
+
+          <!-- 18h -->
 
           <div
             class="hourly-item d-flex flex-column align-items-center flex-shrink-0"
@@ -177,6 +209,8 @@
             <span class="hourly-temp">27°</span>
           </div>
 
+          <!-- 19h -->
+
           <div
             class="hourly-item d-flex flex-column align-items-center flex-shrink-0"
           >
@@ -185,6 +219,8 @@
             <span class="hourly-rain"></span>
             <span class="hourly-temp">26°</span>
           </div>
+
+          <!-- 20h -->
 
           <div
             class="hourly-item d-flex flex-column align-items-center flex-shrink-0"
@@ -197,194 +233,232 @@
         </div>
       </section>
 
-      <!-- Indicadores meteorológicos -->
-      <section class="row g-3 mb-4" aria-label="Informações meteorológicas">
-        <!-- Sensação térmica -->
-        <div class="col-6 col-md-4">
-          <article class="glass-card metric-card">
+      <!-- ==============================
+           DASHBOARD METEOROLÓGICO
+      ================================= -->
+
+      <div class="row g-3 weather-dashboard">
+        <!-- ==============================
+             COLUNA ESQUERDA
+             PREVISÃO SEMANAL
+        ================================= -->
+
+        <div class="col-12 col-lg-7 d-flex">
+          <section class="glass-card forecast-card flex-fill">
             <h2 class="card-label">
-              <i class="bi bi-thermometer-half"></i>
-              SENSAÇÃO TÉRMICA
+              <i class="bi bi-calendar3"></i>
+              PREVISÃO DE 7 DIAS
             </h2>
 
-            <div id="feels-like" class="metric-value">--°</div>
+            <div id="forecast-list">
+              <!-- Hoje -->
 
-            <p class="metric-description">Temperatura percebida</p>
-          </article>
+              <div class="forecast-row">
+                <span class="forecast-day">Hoje</span>
+
+                <div class="forecast-condition">
+                  <i class="bi bi-cloud-sun-fill forecast-icon sunny"></i>
+                </div>
+
+                <span class="forecast-min">24°</span>
+
+                <div class="range-track">
+                  <div
+                    class="range-fill"
+                    style="left: 14.3%; width: 78.6%"
+                  ></div>
+
+                  <span class="current-temp-dot" style="left: 71.4%"></span>
+                </div>
+
+                <span class="forecast-max">35°</span>
+              </div>
+
+              <!-- Sexta-feira -->
+
+              <div class="forecast-row">
+                <span class="forecast-day">Sex</span>
+
+                <div class="forecast-condition">
+                  <i class="bi bi-sun-fill forecast-icon sunny"></i>
+                </div>
+
+                <span class="forecast-min">25°</span>
+
+                <div class="range-track">
+                  <div
+                    class="range-fill"
+                    style="left: 21.4%; width: 78.6%"
+                  ></div>
+                </div>
+
+                <span class="forecast-max">36°</span>
+              </div>
+
+              <!-- Sábado -->
+
+              <div class="forecast-row">
+                <span class="forecast-day">Sáb</span>
+
+                <div class="forecast-condition">
+                  <i class="bi bi-cloud-rain-fill forecast-icon rainy"></i>
+                  <span class="forecast-rain">80%</span>
+                </div>
+
+                <span class="forecast-min">23°</span>
+
+                <div class="range-track">
+                  <div class="range-fill" style="left: 7.1%; width: 50%"></div>
+                </div>
+
+                <span class="forecast-max">30°</span>
+              </div>
+
+              <!-- Domingo -->
+
+              <div class="forecast-row">
+                <span class="forecast-day">Dom</span>
+
+                <div class="forecast-condition">
+                  <i
+                    class="bi bi-cloud-lightning-rain-fill forecast-icon rainy"
+                  ></i>
+                  <span class="forecast-rain">90%</span>
+                </div>
+
+                <span class="forecast-min">22°</span>
+
+                <div class="range-track">
+                  <div class="range-fill" style="left: 0%; width: 50%"></div>
+                </div>
+
+                <span class="forecast-max">29°</span>
+              </div>
+
+              <!-- Segunda-feira -->
+
+              <div class="forecast-row">
+                <span class="forecast-day">Seg</span>
+
+                <div class="forecast-condition">
+                  <i class="bi bi-cloud-sun-fill forecast-icon sunny"></i>
+                </div>
+
+                <span class="forecast-min">24°</span>
+
+                <div class="range-track">
+                  <div
+                    class="range-fill"
+                    style="left: 14.3%; width: 64.3%"
+                  ></div>
+                </div>
+
+                <span class="forecast-max">33°</span>
+              </div>
+
+              <!-- Terça-feira -->
+
+              <div class="forecast-row">
+                <span class="forecast-day">Ter</span>
+
+                <div class="forecast-condition">
+                  <i class="bi bi-sun-fill forecast-icon sunny"></i>
+                </div>
+
+                <span class="forecast-min">25°</span>
+
+                <div class="range-track">
+                  <div
+                    class="range-fill"
+                    style="left: 21.4%; width: 71.4%"
+                  ></div>
+                </div>
+
+                <span class="forecast-max">35°</span>
+              </div>
+
+              <!-- Quarta-feira -->
+
+              <div class="forecast-row">
+                <span class="forecast-day">Qua</span>
+
+                <div class="forecast-condition">
+                  <i class="bi bi-cloud-sun-fill forecast-icon sunny"></i>
+                </div>
+
+                <span class="forecast-min">24°</span>
+
+                <div class="range-track">
+                  <div
+                    class="range-fill"
+                    style="left: 14.3%; width: 71.4%"
+                  ></div>
+                </div>
+
+                <span class="forecast-max">34°</span>
+              </div>
+            </div>
+
+            <p class="forecast-placeholder mt-3">
+              Dados de demonstração — previsão ilustrativa.
+            </p>
+          </section>
         </div>
 
-        <!-- Umidade -->
-        <div class="col-6 col-md-4">
-          <article class="glass-card metric-card">
-            <h2 class="card-label">
-              <i class="bi bi-droplet"></i>
-              UMIDADE
-            </h2>
+        <!-- ==============================
+             COLUNA DIREITA
+             INDICADORES METEOROLÓGICOS
+        ================================= -->
 
-            <div id="humidity" class="metric-value">--%</div>
+        <div class="col-12 col-lg-5">
+          <section class="metrics-grid" aria-label="Informações meteorológicas">
+            <!-- Sensação térmica -->
 
-            <p class="metric-description">Umidade relativa do ar</p>
-          </article>
+            <article class="glass-card metric-card">
+              <h2 class="card-label">
+                <i class="bi bi-thermometer-half"></i>
+                SENSAÇÃO TÉRMICA
+              </h2>
+
+              <div id="feels-like" class="metric-value">--°</div>
+
+              <p class="metric-description">Temperatura percebida</p>
+            </article>
+
+            <!-- Umidade -->
+
+            <article class="glass-card metric-card">
+              <h2 class="card-label">
+                <i class="bi bi-droplet"></i>
+                UMIDADE
+              </h2>
+
+              <div id="humidity" class="metric-value">--%</div>
+
+              <p class="metric-description">Umidade relativa do ar</p>
+            </article>
+
+            <!-- Vento -->
+
+            <article class="glass-card metric-card metric-wide">
+              <h2 class="card-label">
+                <i class="bi bi-wind"></i>
+                VENTO
+              </h2>
+
+              <div id="wind-speed" class="metric-value">-- km/h</div>
+
+              <p class="metric-description">Velocidade do vento</p>
+            </article>
+          </section>
         </div>
-
-        <!-- Vento -->
-        <div class="col-12 col-md-4">
-          <article class="glass-card metric-card">
-            <h2 class="card-label">
-              <i class="bi bi-wind"></i>
-              VENTO
-            </h2>
-
-            <div id="wind-speed" class="metric-value">-- km/h</div>
-
-            <p class="metric-description">Velocidade do vento</p>
-          </article>
-        </div>
-      </section>
-
-      <!-- Previsão semanal -->
-
-      <!-- Previsão semanal -->
-      <section class="glass-card forecast-card">
-        <h2 class="card-label">
-          <i class="bi bi-calendar3"></i>
-          PREVISÃO DE 7 DIAS
-        </h2>
-
-        <div id="forecast-list">
-          <!-- Hoje -->
-          <div class="forecast-row">
-            <span class="forecast-day">Hoje</span>
-
-            <div class="forecast-condition">
-              <i class="bi bi-cloud-sun-fill forecast-icon sunny"></i>
-            </div>
-
-            <span class="forecast-min">24°</span>
-
-            <div class="range-track">
-              <div class="range-fill" style="left: 14.3%; width: 78.6%"></div>
-
-              <span class="current-temp-dot" style="left: 71.4%"> </span>
-            </div>
-
-            <span class="forecast-max">35°</span>
-          </div>
-
-          <!-- Sexta-feira -->
-          <div class="forecast-row">
-            <span class="forecast-day">Sex</span>
-
-            <div class="forecast-condition">
-              <i class="bi bi-sun-fill forecast-icon sunny"></i>
-            </div>
-
-            <span class="forecast-min">25°</span>
-
-            <div class="range-track">
-              <div class="range-fill" style="left: 21.4%; width: 78.6%"></div>
-            </div>
-
-            <span class="forecast-max">36°</span>
-          </div>
-
-          <!-- Sábado -->
-          <div class="forecast-row">
-            <span class="forecast-day">Sáb</span>
-
-            <div class="forecast-condition">
-              <i class="bi bi-cloud-rain-fill forecast-icon rainy"></i>
-              <span class="forecast-rain">80%</span>
-            </div>
-
-            <span class="forecast-min">23°</span>
-
-            <div class="range-track">
-              <div class="range-fill" style="left: 7.1%; width: 50%"></div>
-            </div>
-
-            <span class="forecast-max">30°</span>
-          </div>
-
-          <!-- Domingo -->
-          <div class="forecast-row">
-            <span class="forecast-day">Dom</span>
-
-            <div class="forecast-condition">
-              <i
-                class="bi bi-cloud-lightning-rain-fill forecast-icon rainy"
-              ></i>
-              <span class="forecast-rain">90%</span>
-            </div>
-
-            <span class="forecast-min">22°</span>
-
-            <div class="range-track">
-              <div class="range-fill" style="left: 0%; width: 50%"></div>
-            </div>
-
-            <span class="forecast-max">29°</span>
-          </div>
-
-          <!-- Segunda-feira -->
-          <div class="forecast-row">
-            <span class="forecast-day">Seg</span>
-
-            <div class="forecast-condition">
-              <i class="bi bi-cloud-sun-fill forecast-icon sunny"></i>
-            </div>
-
-            <span class="forecast-min">24°</span>
-
-            <div class="range-track">
-              <div class="range-fill" style="left: 14.3%; width: 64.3%"></div>
-            </div>
-
-            <span class="forecast-max">33°</span>
-          </div>
-
-          <!-- Terça-feira -->
-          <div class="forecast-row">
-            <span class="forecast-day">Ter</span>
-
-            <div class="forecast-condition">
-              <i class="bi bi-sun-fill forecast-icon sunny"></i>
-            </div>
-
-            <span class="forecast-min">25°</span>
-
-            <div class="range-track">
-              <div class="range-fill" style="left: 21.4%; width: 71.4%"></div>
-            </div>
-
-            <span class="forecast-max">35°</span>
-          </div>
-
-          <!-- Quarta-feira -->
-          <div class="forecast-row">
-            <span class="forecast-day">Qua</span>
-
-            <div class="forecast-condition">
-              <i class="bi bi-cloud-sun-fill forecast-icon sunny"></i>
-            </div>
-
-            <span class="forecast-min">24°</span>
-
-            <div class="range-track">
-              <div class="range-fill" style="left: 14.3%; width: 71.4%"></div>
-            </div>
-
-            <span class="forecast-max">34°</span>
-          </div>
-        </div>
-
-        <p class="forecast-placeholder mt-3">
-          Dados de demonstração — previsão ilustrativa.
-        </p>
-      </section>
+      </div>
     </main>
 
-    <!-- Rodapé -->
+    <!-- ==============================
+         RODAPÉ
+    ================================= -->
+
     <footer class="container app-footer text-center">
       <p>ClimaPalmas &copy; 2026</p>
 

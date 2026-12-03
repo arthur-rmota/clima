@@ -639,3 +639,86 @@ body {
     font-size: 1.25rem;
   }
 }
+
+/* ==============================
+   DASHBOARD METEOROLÓGICO
+================================= */
+
+.weather-dashboard {
+  align-items: stretch;
+}
+
+/* Evita que os componentes ultrapassem
+   a largura disponível das colunas */
+
+.weather-dashboard > div {
+  min-width: 0;
+}
+
+/* Grid dos indicadores */
+
+.metrics-grid {
+  display: grid;
+
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: 16px;
+  height: 100%;
+}
+
+.metrics-grid .metric-card {
+  display: flex;
+  flex-direction: column;
+
+  justify-content: space-between;
+
+  min-height: 130px;
+  height: auto;
+}
+
+.metric-wide {
+  grid-column: 1 / -1;
+}
+
+/* ==============================
+   DASHBOARD DESKTOP
+================================= */
+
+@media (min-width: 992px) {
+  .metrics-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+  }
+
+  .metrics-grid .metric-card {
+    padding: 24px;
+  }
+
+  .metrics-grid .metric-value {
+    font-size: 2.5rem;
+    font-weight: 300;
+  }
+
+  .metrics-grid .metric-description {
+    font-size: 0.85rem;
+  }
+}
+
+/* ==============================
+   DASHBOARD MOBILE
+================================= */
+
+@media (max-width: 576px) {
+  .metrics-grid {
+    gap: 12px;
+  }
+
+  .metrics-grid .metric-card {
+    min-height: 135px;
+    padding: 16px;
+  }
+
+  .metrics-grid .metric-value {
+    font-size: 1.8rem;
+  }
+}
