@@ -261,9 +261,9 @@
                 ÍNDICE UV
               </h2>
 
-              <div id="uv-index" class="metric-value">9</div>
+              <div id="uv-index" class="metric-value">--</div>
 
-              <p id="uv-level" class="uv-level">Muito alto</p>
+              <p id="uv-level" class="uv-level">Aguardando dados</p>
 
               <!-- Escala de radiação UV -->
               <div class="uv-indicator">
@@ -274,12 +274,13 @@
                   aria-label="Índice ultravioleta"
                   aria-valuemin="0"
                   aria-valuemax="11"
-                  aria-valuenow="9"
+                  aria-valuenow="0"
+                  hidden
                 >
                   <span
                     id="uv-marker"
                     class="uv-marker"
-                    style="left: 81.82%"
+                    style="left: 0%"
                   ></span>
                 </div>
 
@@ -290,10 +291,10 @@
               </div>
 
               <p id="uv-description" class="metric-description">
-                Proteção solar necessária.
+                Aguardando dados de radiação UV.
               </p>
 
-              <small class="metric-demo"> Dados ilustrativos </small>
+              <small class="metric-demo"> Estimativa horária </small>
             </article>
 
             <!-- Nascer e pôr do sol -->
@@ -303,7 +304,7 @@
                 PÔR DO SOL
               </h2>
 
-              <div id="sunset" class="metric-value">18:24</div>
+              <div id="sunset" class="metric-value">--:--</div>
 
               <!-- Trajetória solar -->
               <div class="solar-chart">
@@ -346,24 +347,27 @@
                     class="solar-path"
                   />
 
-                  <!-- Posição ilustrativa do sol -->
-                  <g id="solar-position" transform="translate(98 18.2)">
+                  <!-- Posição dinâmica do sol -->
+                  <g
+                    id="solar-position"
+                    transform="translate(10 95)"
+                    style="display: none"
+                  >
                     <circle r="15" class="solar-glow" />
 
                     <circle r="6" class="solar-dot" />
                   </g>
                 </svg>
 
+                <!-- Horários -->
                 <div class="solar-times">
-                  <span id="sunrise">05:42</span>
+                  <span id="sunrise">--:--</span>
 
-                  <span id="sunset-label">18:24</span>
+                  <span id="sunset-label">--:--</span>
                 </div>
               </div>
 
               <p class="metric-description">Nascer e pôr do sol</p>
-
-              <small class="metric-demo"> Dados ilustrativos </small>
             </article>
           </section>
         </div>

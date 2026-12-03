@@ -32,6 +32,7 @@ const parametros = new URLSearchParams({
     "weather_code",
     "precipitation_probability",
     "is_day",
+    "uv_index",
   ].join(","),
 
   daily: [
@@ -39,6 +40,8 @@ const parametros = new URLSearchParams({
     "temperature_2m_min",
     "weather_code",
     "precipitation_probability_max",
+    "sunrise",
+    "sunset",
   ].join(","),
 
   forecast_days: 7,
@@ -70,6 +73,18 @@ const elementos = {
   previsaoSemanal: document.getElementById("forecast-list"),
   temperaturaMaxima: document.getElementById("temp-max"),
   temperaturaMinima: document.getElementById("temp-min"),
+  // Índice UV
+  indiceUV: document.getElementById("uv-index"),
+  nivelUV: document.getElementById("uv-level"),
+  medidorUV: document.getElementById("uv-meter"),
+  marcadorUV: document.getElementById("uv-marker"),
+  descricaoUV: document.getElementById("uv-description"),
+
+  // Trajetória solar
+  nascerSol: document.getElementById("sunrise"),
+  porSol: document.getElementById("sunset"),
+  porSolLabel: document.getElementById("sunset-label"),
+  posicaoSol: document.getElementById("solar-position"),
 };
 
 // ==============================
@@ -265,6 +280,53 @@ function obterDiaSemana(data) {
   const dia = new Date(`${data}T12:00:00Z`);
 
   return dias[dia.getUTCDay()];
+}
+
+// Converte um horário em minutos
+
+function converterParaMinutos(dataHora) {
+  const horario = dataHora.split("T")[1];
+
+  const [horas, minutos] = horario.split(":").map(Number);
+
+  return horas * 60 + minutos;
+}
+
+// Classifica o índice ultravioleta
+
+function obterNivelUV(indice) {
+  if (indice < 3) {
+    return {
+      nivel: "Baixo",
+      descricao: "Baixo risco de exposição solar.",
+    };
+  }
+
+  if (indice < 6) {
+    return {
+      nivel: "Moderado",
+      descricao: "Use proteção solar.",
+    };
+  }
+
+  if (indice < 8) {
+    return {
+      nivel: "Alto",
+      descricao: "Use protetor solar e procure sombra.",
+    };
+  }
+
+  if (indice < 11) {
+    return {
+      nivel: "Muito alto",
+      descricao: "Evite exposição solar prolongada.",
+    };
+  }
+
+  return {
+    nivel: "Extremo",
+    descricao: "Evite exposição direta ao sol.",
+  };
 }
 
 // ==============================
@@ -541,6 +603,12 @@ async function buscarClima() {
     // Temperaturas máxima e mínima
     renderizarTemperaturasDiarias(dados.daily);
 
+    // Índice UV
+    renderizarIndiceUV(dados.hourly, dados.current);
+
+    // Trajetória solar
+    renderizarTrajetoriaSolar(dados.daily, dados.current);
+
     elementos.erro.textContent = "";
   } catch (erro) {
     console.error("Erro ao buscar clima:", erro);
@@ -548,6 +616,117 @@ async function buscarClima() {
     elementos.erro.textContent =
       "Não foi possível carregar os dados meteorológicos.";
   }
+}
+
+// ==============================
+// RENDERIZAÇÃO DO ÍNDICE UV
+// ==============================
+
+function renderizarIndiceUV(hourly, current) {
+  const indice = obterProximoHorario(hourly.time, current.time);
+
+  const valorUV = hourly.uv_index[indice];
+
+  // Verifica se o dado está disponível
+
+  if (!Number.isFinite(valorUV)) {
+    elementos.indiceUV.textContent = "--";
+    elementos.nivelUV.textContent = "Indisponível";
+    elementos.descricaoUV.textContent = "Dados de radiação UV indisponíveis.";
+
+    elementos.medidorUV.hidden = true;
+
+    return;
+  }
+
+  const uv = Math.max(0, Math.round(valorUV));
+
+  const classificacao = obterNivelUV(uv);
+
+  // Atualiza os textos
+
+  elementos.indiceUV.textContent = uv;
+
+  elementos.nivelUV.textContent = classificacao.nivel;
+
+  elementos.descricaoUV.textContent = classificacao.descricao;
+
+  // Calcula a posição do marcador
+
+  const posicao = Math.min(uv / 11, 1) * 100;
+
+  elementos.marcadorUV.style.left = `${posicao}%`;
+
+  // Acessibilidade
+
+  elementos.medidorUV.hidden = false;
+
+  elementos.medidorUV.setAttribute("aria-valuenow", Math.min(uv, 11));
+
+  elementos.medidorUV.setAttribute(
+    "aria-valuetext",
+    `${uv} - ${classificacao.nivel}`,
+  );
+}
+
+// ==============================
+// RENDERIZAÇÃO DA TRAJETÓRIA SOLAR
+// ==============================
+
+function renderizarTrajetoriaSolar(daily, current) {
+  const nascer = daily.sunrise[0];
+  const por = daily.sunset[0];
+
+  // Verifica a disponibilidade dos dados
+
+  if (!nascer || !por) {
+    elementos.nascerSol.textContent = "--:--";
+    elementos.porSol.textContent = "--:--";
+    elementos.porSolLabel.textContent = "--:--";
+
+    elementos.posicaoSol.style.display = "none";
+
+    return;
+  }
+
+  // Atualiza os horários
+
+  elementos.nascerSol.textContent = nascer.split("T")[1];
+
+  elementos.porSol.textContent = por.split("T")[1];
+
+  elementos.porSolLabel.textContent = por.split("T")[1];
+
+  // Converte os horários em minutos
+
+  const inicio = converterParaMinutos(nascer);
+
+  const fim = converterParaMinutos(por);
+
+  const agora = converterParaMinutos(current.time);
+
+  // Oculta o sol durante a noite
+
+  if (agora < inicio || agora > fim || fim <= inicio) {
+    elementos.posicaoSol.style.display = "none";
+    return;
+  }
+
+  elementos.posicaoSol.style.display = "";
+
+  // Calcula o progresso do período diurno
+
+  const progresso = (agora - inicio) / (fim - inicio);
+
+  // Calcula a posição na curva Bézier
+
+  const x = 10 + 220 * progresso;
+
+  const y = 95 - 320 * progresso * (1 - progresso);
+
+  // Atualiza a posição do sol no SVG
+
+  elementos.posicaoSol.setAttribute("transform", `translate(${x} ${y})`);
 }
 
 // ==============================
