@@ -34,6 +34,13 @@ const parametros = new URLSearchParams({
     "is_day",
   ].join(","),
 
+  daily: [
+    "temperature_2m_max",
+    "temperature_2m_min",
+    "weather_code",
+    "precipitation_probability_max",
+  ].join(","),
+
   forecast_days: 7,
 });
 
@@ -60,6 +67,9 @@ const elementos = {
   erro: document.getElementById("error-message"),
   previsaoHoraria: document.getElementById("hourly-list"),
   resumoHorario: document.getElementById("hourly-summary"),
+  previsaoSemanal: document.getElementById("forecast-list"),
+  temperaturaMaxima: document.getElementById("temp-max"),
+  temperaturaMinima: document.getElementById("temp-min"),
 };
 
 // ==============================
@@ -249,6 +259,14 @@ function criarCardHorario(horario, temperatura, codigo, precipitacao, isDay) {
   `;
 }
 
+function obterDiaSemana(data) {
+  const dias = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
+
+  const dia = new Date(`${data}T12:00:00Z`);
+
+  return dias[dia.getUTCDay()];
+}
+
 // ==============================
 // 06 - RENDERIZAÇÃO DO CLIMA ATUAL
 // ==============================
@@ -354,6 +372,148 @@ function renderizarPrevisaoHoraria(hourly, current) {
 }
 
 // ==============================
+// RENDERIZAÇÃO DA PREVISÃO SEMANAL
+// ==============================
+
+function renderizarPrevisaoSemanal(daily, current) {
+  // Limites da escala de temperatura
+
+  const temperaturaAtual = current.temperature_2m;
+
+  const menorTemperatura = Math.min(
+    ...daily.temperature_2m_min.filter(Number.isFinite),
+    temperaturaAtual,
+  );
+
+  const maiorTemperatura = Math.max(
+    ...daily.temperature_2m_max.filter(Number.isFinite),
+    temperaturaAtual,
+  );
+
+  const amplitude = maiorTemperatura - menorTemperatura || 1;
+
+  let html = "";
+
+  // Percorre os dias da previsão
+
+  for (let i = 0; i < daily.time.length; i++) {
+    const data = daily.time[i];
+
+    const minima = daily.temperature_2m_min[i];
+    const maxima = daily.temperature_2m_max[i];
+
+    const codigo = daily.weather_code[i];
+
+    const precipitacao = daily.precipitation_probability_max[i];
+
+    const condicao = obterCondicaoClimatica(codigo);
+
+    const dia = i === 0 ? "Hoje" : obterDiaSemana(data);
+
+    // Calcula a posição e largura da barra
+
+    const esquerda = ((minima - menorTemperatura) / amplitude) * 100;
+
+    const largura = ((maxima - minima) / amplitude) * 100;
+
+    // Cor do ícone
+
+    let classeClima = "sunny";
+
+    if (codigo >= 51) {
+      classeClima = "rainy";
+    } else if ([3, 45, 48].includes(codigo)) {
+      classeClima = "cloudy";
+    }
+
+    // Probabilidade de precipitação
+
+    const chanceChuva =
+      precipitacao > 0
+        ? `<span class="forecast-rain">${precipitacao}%</span>`
+        : "";
+
+    // Indicador da temperatura atual
+
+    let indicador = "";
+
+    if (i === 0) {
+      const posicaoAtual =
+        ((temperaturaAtual - menorTemperatura) / amplitude) * 100;
+
+      indicador = `
+        <span
+          class="current-temp-dot"
+          style="left: ${posicaoAtual}%"
+          title="Temperatura atual"
+        ></span>
+      `;
+    }
+
+    // Gera a linha da previsão
+
+    html += `
+      <div class="forecast-row">
+
+        <span class="forecast-day">
+          ${dia}
+        </span>
+
+        <div class="forecast-condition">
+
+          <i class="bi ${condicao.icone}
+             forecast-icon ${classeClima}"
+             aria-hidden="true"></i>
+
+          ${chanceChuva}
+
+        </div>
+
+        <span class="forecast-min">
+          ${Number.isFinite(minima) ? Math.round(minima) : "--"}°
+        </span>
+
+        <div class="range-track">
+
+          ${
+            Number.isFinite(minima) && Number.isFinite(maxima)
+              ? `<div
+                  class="range-fill"
+                  style="left: ${esquerda}%;
+                         width: ${largura}%"
+                ></div>`
+              : ""
+          }
+
+          ${indicador}
+
+        </div>
+
+        <span class="forecast-max">
+          ${Number.isFinite(maxima) ? Math.round(maxima) : "--"}°
+        </span>
+
+      </div>
+    `;
+  }
+
+  elementos.previsaoSemanal.innerHTML = html;
+}
+
+function renderizarTemperaturasDiarias(daily) {
+  const maxima = daily.temperature_2m_max[0];
+  const minima = daily.temperature_2m_min[0];
+
+  elementos.temperaturaMaxima.textContent = Number.isFinite(maxima)
+    ? `${Math.round(maxima)}°`
+    : "--°";
+
+  elementos.temperaturaMinima.textContent = Number.isFinite(minima)
+    ? `${Math.round(minima)}°`
+    : "--°";
+}
+
+// ==============================
 // 07 - REQUISIÇÃO À API
 // ==============================
 
@@ -374,6 +534,12 @@ async function buscarClima() {
 
     // Previsão por hora
     renderizarPrevisaoHoraria(dados.hourly, dados.current);
+
+    // Previsão semanal
+    renderizarPrevisaoSemanal(dados.daily, dados.current);
+
+    // Temperaturas máxima e mínima
+    renderizarTemperaturasDiarias(dados.daily);
 
     elementos.erro.textContent = "";
   } catch (erro) {
