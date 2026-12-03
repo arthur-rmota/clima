@@ -21,10 +21,12 @@
     />
 
     <!-- CSS personalizado -->
-    <link rel="stylesheet" href="style.css?v=7" />
+    <link rel="stylesheet" href="./assets/css/style.css?v=9" />
 
-    <!-- JavaScript -->
-    <script src="script.js" defer></script>
+    <link rel="stylesheet" href="./assets/css/themes.css?v=1" />
+
+    <!-- JavaScript (módulo principal) -->
+    <script type="module" src="./assets/js/main.js"></script>
   </head>
 
   <body>
@@ -51,6 +53,9 @@
     ================================= -->
 
     <main class="container app-container">
+      <noscript>
+        <p role="alert" class="text-center">Ative o JavaScript para carregar os dados meteorológicos.</p>
+      </noscript>
       <!-- Clima atual -->
 
       <section class="current-weather text-center">

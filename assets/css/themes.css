@@ -1,0 +1,74 @@
+/* Cores dos ícones conforme o tema */
+
+body.theme-sunny .weather-icon,
+body.theme-partly-cloudy .weather-icon {
+  color: #ffe19c;
+}
+
+body.theme-cloudy .weather-icon {
+  color: #dce6ef;
+}
+
+body.theme-rainy .weather-icon {
+  color: #a5d8ff;
+}
+
+body.theme-storm .weather-icon {
+  color: #c8cbff;
+}
+
+body.theme-night .weather-icon {
+  color: #dce6ff;
+}
+
+/* ==============================
+   TEMAS CLIMÁTICOS DINÂMICOS
+================================= */
+
+/* Ensolarado */
+
+body.theme-sunny {
+  --background-start: #429ce5;
+  --background-middle: #2378bd;
+  --background-end: #14528f;
+}
+
+/* Parcialmente nublado */
+
+body.theme-partly-cloudy {
+  --background-start: #618eb9;
+  --background-middle: #426a94;
+  --background-end: #28486e;
+}
+
+/* Nublado */
+
+body.theme-cloudy {
+  --background-start: #728698;
+  --background-middle: #506575;
+  --background-end: #344655;
+}
+
+/* Chuvoso */
+
+body.theme-rainy {
+  --background-start: #415970;
+  --background-middle: #293e54;
+  --background-end: #14283d;
+}
+
+/* Tempestade */
+
+body.theme-storm {
+  --background-start: #303b50;
+  --background-middle: #202a3c;
+  --background-end: #101624;
+}
+
+/* Noturno */
+
+body.theme-night {
+  --background-start: #23385e;
+  --background-middle: #142440;
+  --background-end: #080e20;
+}
